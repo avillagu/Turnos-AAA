@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Analyst {
+  id           Int        @id @default(autoincrement())
+  code         String     @unique // e.g., "OCA", "JCB"
+  fullName     String
+  sundayW      Int        @default(0)
+  holidayW     Int        @default(0)
+  tfw          Int        @default(0)
+  daysOff      Int        @default(0)
+  owedDays     Int        @default(0)
+  observations String?
+  schedules    Schedule[]
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+}
+
+model Schedule {
+  id        Int      @id @default(autoincrement())
+  analystId Int
+  analyst   Analyst  @relation(fields: [analystId], references: [id])
+  date      DateTime @db.Date
+  shiftType String   // "12m - 8pm", "DESC", "VAC", "INC", "DOM 12-8", etc.
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([analystId, date]) // Prevent multiple schedules per analyst per day
+}

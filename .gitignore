@@ -1,0 +1,6 @@
+node_modules/
+.env
+dist/
+.DS_Store
+Copia de MALLA_TURNOS_OFICIAL_AAA_2026.csv
+*.xlsx
